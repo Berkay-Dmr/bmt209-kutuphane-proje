@@ -19,6 +19,7 @@ public class Katalog<T extends Kaynak>{
     public void ekle(T kaynak){
         if(kaynak != null){
             kayitlar.add(kaynak);
+            kaynak.durumGuncelle();
         }
     }
 
@@ -86,4 +87,49 @@ public class Katalog<T extends Kaynak>{
         }
     }
 
+    /**önce E den compareble aldık ve en Buyuk sayıyı bulmak için karşılaştırma işlemlerini gerçekleştirdik*/
+    public static <E extends Comparable<E>> E enBuyuk(List<E> liste){
+        if(liste==null || liste.isEmpty()){
+            return null;
+        }
+        else{
+            E maks = liste.get(0);
+            for(E eleman : liste){
+                if(eleman.compareTo(maks) > 0){
+                    maks = eleman;
+                }
+            }
+            return maks;
+        }
+    }
+    /**liste yazdırmak için kontrol yeptık ve yazdırdık */
+
+    public static <E> void listeYazdir(List<E> liste){
+        if(liste==null || liste.isEmpty()){
+            return ;
+        }
+        else{
+            for(E eleman : liste){
+                System.out.println(eleman);
+            }
+        }
+    }
+
+    /** kaynakları yazdırmak için kontrol yaptık ve döngüde yazdırdık*/
+    public static void kaynaklariYazdir(List<? extends Kaynak> liste){
+        if(liste==null){
+            return;
+        }
+        else{
+            for(Kaynak k : liste){
+                if(k instanceof DersKitabi){
+                    DersKitabi dk = (DersKitabi) k;
+                    System.out.println(dk + " [Ders Kodu: " + dk.getDersKodu() + "]");
+                }
+                else{
+                    System.out.println(k);
+                }
+            }
+        }
+    }
 }

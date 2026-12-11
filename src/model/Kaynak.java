@@ -11,12 +11,19 @@ import java.time.temporal.ChronoUnit;
 
 import java.util.Comparator;
 
-/**  Sınıf açıldı ve içi dolduruldu @author */
+/**  Sınıf açıldı ve içi dolduruldu @author Berkay Demir */
 
 public abstract class Kaynak implements OduncVerilebilir, Ucretlendirilebilir, Comparable<Kaynak>{
 
-    public static final Comparator<Kaynak> YIL_SIRALI = Comparator.comparingInt(Kaynak::getYayinYili);
-    public static final Comparator<Kaynak> YAZAR_SIRALI = Comparator.comparing(Kaynak::getYazar, String.CASE_INSENSITIVE_ORDER);
+
+    public static final Comparator<Kaynak> YIL_SIRALI = new Comparator<Kaynak>() {
+        @Override public int compare(Kaynak k1, Kaynak k2){
+            return Integer.compare(k1.getYayinYili(), k2.getYayinYili());
+        }
+    };
+    public static final Comparator<Kaynak> YAZAR_SIRALI = new YazarKarsilastirici();
+
+    /**kaynak turu yazıldı */
     public abstract String kaynakTuru();
 
     public abstract int maxOduncSuresi();
@@ -65,6 +72,10 @@ public abstract class Kaynak implements OduncVerilebilir, Ucretlendirilebilir, C
             return gecikmeGunu * getGunlukCeza();
         }
     }
+    /**ceza hesaplametodu yazıldı ve overload edildi*/
+    public double cezaHesapla(LocalDate sonTeslim){
+        return cezaHesapla(sonTeslim, LocalDate.now());
+    }
 
     /** son teslim tarihine gore ceza olusup olusmadigini kontrol eder */
     @Override
@@ -75,10 +86,12 @@ public abstract class Kaynak implements OduncVerilebilir, Ucretlendirilebilir, C
         long gun = ChronoUnit.DAYS.between(teslimTarihi, iadeTarihi);
         return cezaHesapla((int) gun);
     }
+    /**bilgi yazdır metodu yazoşdı ve to string döndürdü*/
     public void bilgiYazdir(){
         System.out.println(toString());
     }
 
+    /**bilgi yazdır overload edildi ve daha detaylı halde yazıdlı*/
     public void bilgiYazdir(boolean detayli){
         if (detayli == true) {
             System.out.println(toString() + " | Mevcut: " + mevcutAdet + "/" + toplamAdet + " | Durum: " + durum);
@@ -132,7 +145,7 @@ public abstract class Kaynak implements OduncVerilebilir, Ucretlendirilebilir, C
     private boolean rezerveMi;
 
     /**kaynak no okunması için getter yazıldı*/
-    public int getKaynakNo() {
+    public final int getKaynakNo() {
         return kaynakNo;
     }
 /**baslik için getter eklendi*/
@@ -166,6 +179,7 @@ public abstract class Kaynak implements OduncVerilebilir, Ucretlendirilebilir, C
         return rezerveMi;
     }
 
+    /**durum güncellemesi için durum güncelle metodu yazdılı */
     void durumGuncelle (){
         if(mevcutAdet == 0 ){
             this.durum = KaynakDurumu.ODUNC_VERILDI;
@@ -279,4 +293,11 @@ public abstract class Kaynak implements OduncVerilebilir, Ucretlendirilebilir, C
         return maxOduncSuresi();
     }
 
+
+    /**yazar karşılaşltırıcı için yazıdı ve arayüz olarak kaynakdatn compare aldık */
+    private static class YazarKarsilastirici implements Comparator<Kaynak>{
+        @Override public int compare(Kaynak k1, Kaynak k2){
+             return k1.getYazar().compareToIgnoreCase(k2.getYazar());
+        }
+    }
 }

@@ -10,7 +10,7 @@ public class DersKitabi extends Kitap{
 
     private String dersKodu;
 
-    private int donem;
+    private byte donem;
 /**ders kodu için getter yazıldı*/
     public String getDersKodu() {
         return dersKodu;
@@ -25,11 +25,11 @@ public class DersKitabi extends Kitap{
         }
     }/**getter yazıldı dönem için*/
 
-    public int getDonem() {
+    public byte getDonem() {
         return donem;
     }
 /**setter yazdılıd donem için ve kullanıldı*/
-    public void setDonem(int donem) {
+    public void setDonem(byte donem) {
         if(donem < 1 || donem > 8){
             throw new GecersizVeriException("donem 1 den küçük 8 den büyük olamaz");
         }
@@ -38,13 +38,13 @@ public class DersKitabi extends Kitap{
         }
 
     }/**8 parametreli yapıcı çağrıldı*/
-    public DersKitabi(int kaynakNo, String baslik, String yazar, int yayinYili, int toplamAdet, int mevcutAdet, int sayfaSayisi, String isbn, String dersKodu, int donem){
+    public DersKitabi(int kaynakNo, String baslik, String yazar, int yayinYili, int toplamAdet, int mevcutAdet, int sayfaSayisi, String isbn, String dersKodu, byte donem){
         super(kaynakNo, baslik, yazar, yayinYili, toplamAdet, mevcutAdet, sayfaSayisi, isbn);
         setDersKodu(dersKodu);
         setDonem(donem);
     }
 /**6 parametreli yapıcı yazıldı*/
-    public DersKitabi(String baslik, String yazar, int yayinYili, int toplamAdet, int sayfaSayisi, String isbn, String dersKodu, int donem){
+    public DersKitabi(String baslik, String yazar, int yayinYili, int toplamAdet, int sayfaSayisi, String isbn, String dersKodu, byte donem){
         super(baslik, yazar, yayinYili, toplamAdet, sayfaSayisi, isbn);
         setDersKodu(dersKodu);
         setDonem(donem);

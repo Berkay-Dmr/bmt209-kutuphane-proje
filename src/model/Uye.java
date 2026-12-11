@@ -1,16 +1,19 @@
 package model;
 import exception.GecersizVeriException;
 import util.Dogrulayici;
-// sırası ile egrekli olan sınıfları import ettik ve paketi tanımladık
+/** Kutuphane uyelerini temsil eden soyut temel siniftir. @author Berkay Demir */
 public abstract class Uye{
 
     private static int sonNo = 0 ;
     public static final int MAKS_AD_UZUNLUGU = 40;
 
 
+    /**ekrandaki bilgileri yazdırmak için metdou yazdık*/
     public void bilgiYazdir(){
         System.out.println(toString());
     }
+
+    /**override ile equalsı ezdik ve istediğimiz şekilde kullanmaya çalıştık */
     @Override
     public boolean equals (Object o){
         if(this == o){
@@ -23,10 +26,13 @@ public abstract class Uye{
         return this.uyeNo == diger.uyeNo;
     }
 
+    /**eauals override edilidi için hashcode de mecburen override edildi*/
     @Override
     public int hashCode(){
         return Integer.hashCode(uyeNo);
     }
+
+    /**sayac ayarlamak için yazıldı ve gerekli koşullar kontrol edildi*/
     public static void sayaciAyarla(int enBuyukNo){
         if(enBuyukNo > sonNo){
             sonNo = enBuyukNo;
@@ -37,49 +43,89 @@ public abstract class Uye{
     private final char uyeTuruKodu ;
     private String ad;
     private String soyad ;
-     private String eposta;
-     private long telefon;
-     private double borc;
-     private float gecikmeCarpani ;
-     private boolean aktifMi; // gerekli olan alanları verdik ve mümkün olanlara ilk değerleri verildi
+    private String eposta;
+    private long telefon;
+    private double borc;
+    private float gecikmeCarpani ;
+    private boolean aktifMi; // gerekli olan alanları verdik ve mümkün olanlara ilk değerleri verildi
 
+    /**
+     * Uyenin tur kodunu ('O' veya 'A') dondurur.
+     * @return uye turu kodu
+     */
     public char getUyeTuruKodu() {
         return uyeTuruKodu;
     }
 
+    /**
+     * Uyenin mevcut gecikme borcunu dondurur.
+     * @return borc tutari
+     */
     public double getBorc() {
         return borc;
     }
+
+    /**
+     * Uye turune ait gecikme cezasi carpanini dondurur.
+     * @return gecikme carpani
+     */
     public float getGecikmeCarpani() {
         return gecikmeCarpani;
     }
 
-
+    /**
+     * Uyenin benzersiz numarasini dondurur.
+     * @return uye numarasi
+     */
     public int getUyeNo() {
         return uyeNo;
     }
 
+    /**
+     * Uyenin telefon numarasini dondurur.
+     * @return telefon numarasi
+     */
     public long getTelefon() {
         return telefon;
     }
 
+    /**
+     * Uyenin adini dondurur.
+     * @return uye adi
+     */
     public String getAd() {
         return ad;
     }
 
+    /**
+     * Uyenin e-posta adresini dondurur.
+     * @return e-posta adresi
+     */
     public String getEposta() {
         return eposta;
     }
 
+    /**
+     * Uyenin soyadini dondurur.
+     * @return uye soyadi
+     */
     public String getSoyad() {
         return soyad;
     }
 
+    /**
+     * Uyenin sistemde aktif olup olmadigini dondurur.
+     * @return aktiflik durumu
+     */
     public boolean isAktifMi(){
         return aktifMi;
     }
-    /** bu kısmda @throws ile beraber hata fırlattık */
 
+    /**
+     * Uyenin adini dogrulayarak gunceller.
+     * @param ad yeni uye adi
+     * @throws GecersizVeriException ad bos veya 40 karakterden uzunsa firlatilir
+     */
     public void setAd(String ad) {
 
         if (Dogrulayici.bosMu(ad) || ad.trim().length() > MAKS_AD_UZUNLUGU){
@@ -90,11 +136,19 @@ public abstract class Uye{
         }
     }
 
+    /**
+     * Uyenin telefon numarasini gunceller.
+     * @param telefon yeni telefon numarasi
+     */
     public void setTelefon(long telefon) {
         this.telefon = telefon;
     }
 
-    /** bu kısımda da yukarıda yaptığımız gibi @throws ile bereaber hatayı fırlattık*/
+    /**
+     * Uyenin borc tutarini dogrulayarak gunceller.
+     * @param borc yeni borc tutari
+     * @throws GecersizVeriException borc negatifse firlatilir
+     */
     public void setBorc(double borc) {
         if(borc<0){
             throw new GecersizVeriException("Borç eksi olamaz...");
@@ -104,10 +158,19 @@ public abstract class Uye{
         }
     }
 
+    /**
+     * Uyenin gecikme cezasi carpanini gunceller.
+     * @param gecikmeCarpani yeni gecikme carpani
+     */
     public void setGecikmeCarpani(float gecikmeCarpani) {
         this.gecikmeCarpani = gecikmeCarpani;
     }
 
+    /**
+     * Uyenin soyadini dogrulayarak gunceller.
+     * @param soyad yeni uye soyadi
+     * @throws GecersizVeriException soyad bossa firlatilir
+     */
     public void setSoyad(String soyad) {
         if(Dogrulayici.bosMu(soyad)){
             throw new GecersizVeriException("Soyad Boş olamaz");
@@ -117,10 +180,19 @@ public abstract class Uye{
         }
     }
 
+    /**
+     * Uyenin aktiflik durumunu gunceller.
+     * @param aktifMi yeni aktiflik durumu
+     */
     public void setAktifMi(boolean aktifMi) {
         this.aktifMi = aktifMi;
     }
 
+    /**
+     * Uyenin e-posta adresini bicim kontrolunden gecirerek gunceller.
+     * @param eposta yeni e-posta adresi
+     * @throws GecersizVeriException e-posta gecersizse firlatilir
+     */
     public void setEposta(String eposta) {
         if(!Dogrulayici.epostaGecerliMi(eposta)){
             throw new GecersizVeriException("Geçersiz e-posta adresi");
@@ -129,29 +201,28 @@ public abstract class Uye{
             this.eposta =eposta;
         }
     }
-    // sırası ile getter ve setter metotları yazdık ve bu metotlarda gerekenelre if koşulu ile atama yaptık
+
+    /**8 parametreli yapıcıyı yazdık ve içindeki gerekli atamaları yaptık*/
     protected Uye (int uyeNo, String ad, String soyad, String eposta, long telefon, double borc, char uyeTuruKodu, float gecikmeCarpani) {
-         this.uyeNo = uyeNo;
-         setAd(ad);
-         setSoyad(soyad);
-         setEposta(eposta);
-         this.telefon = telefon;
-         this.uyeTuruKodu = uyeTuruKodu;
-         this.gecikmeCarpani = gecikmeCarpani;
+        this.uyeNo = uyeNo;
+        setAd(ad);
+        setSoyad(soyad);
+        setEposta(eposta);
+        this.telefon = telefon;
+        this.uyeTuruKodu = uyeTuruKodu;
+        this.gecikmeCarpani = gecikmeCarpani;
 
-         setBorc(borc);
-         this.aktifMi = true;
-         sayaciAyarla(uyeNo);
+        setBorc(borc);
+        this.aktifMi = true;
+        sayaciAyarla(uyeNo);
+    }
 
-
-// 8 parametreli yapıcıyı yazdık ve içindeki gerekli atamaları yaptık
-     }
-
+    /**burada da 7 parametreli yapıcıyı yaptık*/
     protected Uye(String ad, String soyad, String eposta, long telefon, double borc, char uyeTuruKodu, float gecikmeCarpani){
         this( ++sonNo,  ad , soyad,  eposta , telefon , borc ,  uyeTuruKodu , gecikmeCarpani);
+    }
 
-    }//burada da 7 parametreli yapıcıyı yaptık
-
+    /**yeni borç ekleme için metod yazıldı*/
     public void borcEkle(double tutar){
         if(tutar<= 0){
             throw new GecersizVeriException("tutar sıfırdan küçük ya da eşit olamaz");
@@ -161,6 +232,7 @@ public abstract class Uye{
         }
     }
 
+    /**borc odeme için metodu yazdık */
     public void borcode(double tutar){
         if(tutar <= 0 || tutar > this.borc){
             throw new GecersizVeriException("tutar sıfırdan küçük ya da eşit olamaz");

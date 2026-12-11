@@ -3,7 +3,7 @@ import exception.GecersizVeriException ;
 import util.Dogrulayici;
 
 /**ana sınıfımızı açtık ve kaynaktan miras aldık */
-public class Kitap extends Kaynak{
+public class Kitap extends Kaynak implements Ucretlendirilebilir{
     private static final double GUNLUK_CEZA = 2.5;
 
     private static final int ODUNC_SURESI = 15;
